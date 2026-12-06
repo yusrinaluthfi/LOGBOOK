@@ -1,1 +1,1 @@
-const U='ISI_URL_WEB_APP',CID='ISI_CLIENT_ID.apps.googleusercontent.com';
+const U='https://script.google.com/macros/s/AKfycbxHS1YmMLRShZdJ7uKzLo0BKHQ_bxq79FRxyN28ndMlORHCGOyxV-aaZYaVdTgBHfPSPA/exec',CID='466008670877-ifs4ld2hfngu40dj4egb4jvabnuirece.apps.googleusercontent.com';
