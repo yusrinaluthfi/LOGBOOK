@@ -53,8 +53,8 @@ async function sreg(){const c=$('#sg'),i=$('#ri').value;if(!i)return toast('Pili
 
 function go(t){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#fab').style.display=t=='in'?'none':'block';({in:vin,dash:vdash,data:vdata,me:vme})[t]();scrollTo(0,0)}
 
-function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(_=>'BERFUNGSI'),pen:[],cat:[''],sum:{}};F=null;
- const mem=me.members.map(m=>`<option value="${m[0]}">${m[0]} – ${m[1]}</option>`).join(''),st=['BERFUNGSI','RUSAK','ERROR'];
+function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(_=>'BAIK'),pen:[],cat:[''],sum:{}};F=null;
+ const mem=me.members.map(m=>`<option value="${m[0]}">${m[0]} – ${m[1]}</option>`).join(''),st=['BAIK','LAMBAT','KENDALA','U/S'];
  $('#app').innerHTML=`<div class=c><h3>${edit?'Ubah data':'Input shift'}</h3><input type=date id=tgl value="${f.tgl}"><select id=shift>${Object.entries(SFT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>${[0,1,2].map(i=>`<select id=p${i}><option value="">Petugas ${i+1}</option>${mem}</select>`).join('')}</div>
 <div class=c><h3>Status peralatan</h3><div class=row>${EQ.map((e,i)=>`<label class=sm>${e}<select id=a${i}>${st.map(s=>`<option>${s}</option>`).join('')}</select></label>`).join('')}</div></div>
 <div class=c><h3>Penerbangan</h3><div id=fl></div><button class=g onclick="addf()">+ Baris penerbangan</button></div>
