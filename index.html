@@ -23,10 +23,11 @@ canvas.sig{width:100%;height:140px;background:#fff;border:1px dashed var(--ac);b
 <div id="toast"></div><div id="ld"><i></i></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="config.js"></script>
 <script>
-const U='ISI_URL_WEB_APP',CID='ISI_CLIENT_ID.apps.googleusercontent.com';
 const EQ=['ADPS/AMSC','D/S','TELEPON','KOMPUTER','PRINTER','INTERNET','TABLET','JAM'],SFT={pagi:'Pagi (01.00–07.00 UTC)',siang:'Siang (07.00–13.00 UTC)',malam:'Malam (13.00–01.00 UTC)'};
-const SK=['FPL','DEP','ARR','DLA','CHG','CNL','SDOM','SINT','UDOM','UINT','UEXTRA','UMIL','RTB','RTA','DIVERT'],SL=['Message FPL','Message DEP','Message ARR','Message DLA','Message CHG','Message CNL','Schedule DOM','Schedule INT','Unschedule DOM','Unschedule INT','Unschedule EXTRA','Unschedule MIL/POL','Case RTB','Case RTA','Case DIVERT'];
+const TP=['MILITARY / POLICE','EXTRA FLIGHT','(DOM) UNSCHEDULE','(INT) UNSCHEDULE','RTA','RTB','DIVERT','GO AROUND'];
+const SK=['FPL','DEP','ARR','DLA','CHG','CNL','SDOM','SINT'],SL=['Message FPL','Message DEP','Message ARR','Message DLA','Message CHG','Message CNL','Schedule DOM','Schedule INT'];
 let tok=localStorage.tok,me=JSON.parse(localStorage.me||'null'),F=null,edit=0,ch=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -53,8 +54,8 @@ async function sreg(){const c=$('#sg'),i=$('#ri').value;if(!i)return toast('Pili
 
 function go(t){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#fab').style.display=t=='in'?'none':'block';({in:vin,dash:vdash,data:vdata,me:vme})[t]();scrollTo(0,0)}
 
-function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(_=>'BERFUNGSI'),pen:[],cat:[''],sum:{}};F=null;
- const mem=me.members.map(m=>`<option value="${m[0]}">${m[0]} – ${m[1]}</option>`).join(''),st=['BERFUNGSI','RUSAK','ERROR'];
+function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(_=>'BAIK'),pen:[],cat:[''],sum:{}};F=null;
+ const mem=me.members.map(m=>`<option value="${m[0]}">${m[0]} – ${m[1]}</option>`).join(''),st=['BAIK','LAMBAT','KENDALA','U/S'];
  $('#app').innerHTML=`<div class=c><h3>${edit?'Ubah data':'Input shift'}</h3><input type=date id=tgl value="${f.tgl}"><select id=shift>${Object.entries(SFT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>${[0,1,2].map(i=>`<select id=p${i}><option value="">Petugas ${i+1}</option>${mem}</select>`).join('')}</div>
 <div class=c><h3>Status peralatan</h3><div class=row>${EQ.map((e,i)=>`<label class=sm>${e}<select id=a${i}>${st.map(s=>`<option>${s}</option>`).join('')}</select></label>`).join('')}</div></div>
 <div class=c><h3>Penerbangan</h3><div id=fl></div><button class=g onclick="addf()">+ Baris penerbangan</button></div>
@@ -63,11 +64,11 @@ function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(
  f.pen.forEach(r=>addf(r));(f.cat.length?f.cat:['']).forEach(t=>addc(t));$('#shift').onchange=()=>smry();smry(f.sum)}
 function addf(r=[]){if($$('.fr').length>=10)return toast('Maksimal 10 baris penerbangan',0);
  const ph=['Type (mis. (DOM) UNSCHEDULE)','ACID / REG','Dari (mis. WIMM)','Tujuan (mis. WIBL)','ATD / Time (mis. 0325)','FA / FC / SC / Remarks'],d=document.createElement('div');d.className='fr c';
- d.innerHTML=ph.map((p,i)=>`<input placeholder="${p}" value="${r[i]||''}">`).join('')+`<select>${$('#p0').innerHTML.replace('Petugas 1','Diisi oleh')}</select><button class=g onclick="this.parentNode.remove()">Hapus baris</button>`;
- $('#fl').append(d);d.querySelector('select').value=r[6]||''}
+ d.innerHTML=ph.map((p,i)=>i?`<input placeholder="${p}" value="${r[i]||''}">`:`<select><option value="">Pilih type</option>${TP.map(t=>`<option>${t}</option>`).join('')}</select>`).join('')+`<select>${$('#p0').innerHTML.replace('Petugas 1','Diisi oleh')}</select><button class=g onclick="this.parentNode.remove()">Hapus baris</button>`;
+ $('#fl').append(d);const S=d.querySelectorAll('select');S[0].value=r[0]||'';S[1].value=r[6]||''}
 function addc(t=''){if($$('.ct').length>=5)return toast('Maksimal 5 baris catatan',0);const x=document.createElement('textarea');x.className='ct';x.rows=2;x.placeholder='Catatan kejadian shift ini';x.value=t;$('#ct').append(x)}
 function smry(s){const m=$('#shift').value=='malam';$('#sm').style.display=m?'block':'none';if(!m||$('#sm').innerHTML)return;s=s||{};
- $('#sm').innerHTML='<h3>Daily summary (wajib, shift malam)</h3><div class=row>'+SK.map((k,i)=>`<label class=sm>${SL[i]}<input type=number min=0 step=1 inputmode=numeric data-k="${k}" value="${s[k]??''}"></label>`).join('')+'</div>'}
+ $('#sm').innerHTML='<h3>Daily summary (wajib, shift malam)</h3><p class=sm>Unschedule &amp; Case dihitung otomatis dari kolom Type penerbangan.</p><div class=row>'+SK.map((k,i)=>`<label class=sm>${SL[i]}<input type=number min=0 step=1 inputmode=numeric data-k="${k}" value="${s[k]??''}"></label>`).join('')+'</div>'}
 async function sub(){const g=i=>$('#'+i).value,
  en={tgl:g('tgl'),shift:g('shift'),pers:[0,1,2].map(i=>g('p'+i)),alat:EQ.map((_,i)=>g('a'+i)),pen:$$('.fr').map(r=>[...r.querySelectorAll('input,select')].map(x=>x.value.trim())).filter(r=>r[0]||r[1]||r[2]),cat:$$('.ct').map(x=>x.value.trim()).filter(Boolean)};
  if(!en.tgl)return toast('Pilih tanggal',0);if(en.pers.includes('')||new Set(en.pers).size<3)return toast('Pilih 3 petugas yang berbeda',0);if(!en.cat.length)return toast('Catatan tidak boleh kosong',0);
@@ -98,6 +99,6 @@ async function vdata(){const d=window.dtv||today();
 function ed(i){F=window.L[i];edit=1;go('in')}
 async function dl(i){const e=window.L[i];if(!confirm('Hapus data shift '+e.shift+' tanggal '+e.tgl+'?\nTindakan ini tidak bisa dibatalkan.'))return;
  busy(1);try{await api('del',{tgl:e.tgl,shift:e.shift});toast('Data dihapus');vdata()}catch(x){toast(x.message,0)}busy(0)}
-function vme(){$('#app').innerHTML=`<div class=c><h3>${me.prof?me.prof.ini+' – '+me.prof.nama:'Admin'}</h3><p class=sm>Peran: ${me.role}</p>${me.prof?`<img alt="TTD" src="${me.prof.ttd}" style="width:100%;background:#fff;border-radius:12px">`:''}<p class=sm>Antrean offline: ${JSON.parse(localStorage.q||'[]').length} data</p><button class=g onclick="flush()">Kirim antrean sekarang</button><button class=d onclick="localStorage.removeItem('tok');localStorage.removeItem('me');location.reload()">Keluar</button></div>`}
+function vme(){$('#app').innerHTML=`<div class=c><h3>${me.prof?me.prof.ini+' – '+me.prof.nama:'Admin'}</h3><p class=sm>Peran: ${me.role}</p>${!me.prof?'<button onclick="reg()">Daftar inisial &amp; tanda tangan</button>':''}${me.prof?`<img alt="TTD" src="${me.prof.ttd}" style="width:100%;background:#fff;border-radius:12px">`:''}<p class=sm>Antrean offline: ${JSON.parse(localStorage.q||'[]').length} data</p><button class=g onclick="flush()">Kirim antrean sekarang</button><button class=d onclick="localStorage.removeItem('tok');localStorage.removeItem('me');location.reload()">Keluar</button></div>`}
 window.onload=boot;if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
