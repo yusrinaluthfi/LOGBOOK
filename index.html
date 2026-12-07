@@ -33,8 +33,18 @@ nav .fab{background:linear-gradient(135deg,var(--p),var(--ok));color:#fff;border
 #toast.on{opacity:1}
 .row{display:flex;justify-content:space-between;gap:8px}.tag{font-size:12px;background:#7a56c922;color:var(--p);padding:2px 9px;border-radius:10px}
 .pre{white-space:pre-wrap;background:#fff8;padding:10px;border-radius:10px;font-size:14px}
-.scroll{overflow-x:auto;background:#fff;border-radius:12px;padding:10px;margin:10px 0}.sheet{min-width:900px;font:11px/1.35 Arial,sans-serif;color:#000}.sheet table{width:100%;border-collapse:collapse}.sheet td,.sheet th{border:1px solid #333;padding:3px 5px;vertical-align:top}.sheet th{background:#efe7fa;text-align:center}.sheet pre{margin:2px 0;white-space:pre-wrap;font:inherit}.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.sheet .fl{display:flex;gap:6px;margin-bottom:6px}.sheet .gr{display:grid;grid-template-columns:1.9fr 1fr;gap:6px}
-@media print{@page{size:A4 landscape;margin:8mm}#app{max-width:none;padding:0}.scroll{overflow:visible;padding:0;margin:0}.sheet{min-width:0;font-size:9px}.sheet th{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;backdrop-filter:none;background:#fff}}
+.scroll{overflow-x:auto;background:#fff;border-radius:12px;padding:10px;margin:10px 0}
+.sheet{width:733px;min-width:733px;font:10px/1.25 Arial,sans-serif;color:#000;background:#fff}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;break-inside:avoid}
+.sheet td,.sheet th{border:1px solid #222;padding:2px 4px;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{background:#ece6f7;text-align:center}
+.sheet tr{break-inside:avoid}
+.sheet .sm td,.sheet .sm th{font-size:8px;padding:2px}
+.sheet pre{margin:1px 0;white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.sheet .fl{display:flex;gap:5px;margin-bottom:5px}
+.sheet .gr{display:grid;grid-template-columns:58% 1fr;gap:5px;align-items:start}
+@media print{@page{size:A4 portrait;margin:0}html,body{background:#fff!important}#app{max-width:none;padding:8mm;margin:0}.scroll{overflow:visible;padding:0;margin:0;border-radius:0}.sheet{min-width:0;break-inside:avoid}.sheet th,.sheet img{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.noprint{display:none!important}.card{box-shadow:none;backdrop-filter:none;background:#fff}}
 </style></head><body>
 <div id="app"><div class="load"></div></div><div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -102,28 +112,35 @@ function rekapView(){
   const R={};reps.filter(r=>r.tanggal==recapDate).forEach(r=>{const k=sk(r);if(!R[k])R[k]=r});
   const ctl=`<div class="noprint"><h1>Rekap Harian</h1><div class="sub">Gabungan semua shift dalam satu hari</div><div class="card"><label>Tanggal</label><input type="date" id="rd" value="${recapDate}"></div></div>`;
   if(!Object.keys(R).length){const ds=[...new Set(reps.map(r=>r.tanggal))].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse().slice(0,10);
-    return ctl+'<div class="empty noprint">Belum ada data untuk tanggal ini.</div>'+(ds.length?`<div class="card noprint"><b>Tanggal yang sudah ada datanya</b><div class="chips" style="margin-top:8px">${ds.map(d=>`<button class="btn alt" style="width:auto;margin:0;padding:10px 14px" onclick="recapDate='${d}';go('rekap')">${d.split('-').reverse().join('/')}</button>`).join('')}</div></div>`:'<div class="sub noprint" style="text-align:center">Belum ada laporan yang terbaca. Pastikan Riwayat menampilkan tanggal seperti 2026-12-06.</div>')}
+    return ctl+'<div class="empty noprint">Belum ada data untuk tanggal ini.</div>'+(ds.length?`<div class="card noprint"><b>Tanggal yang sudah ada datanya</b><div class="chips" style="margin-top:8px">${ds.map(d=>`<button class="btn alt" style="width:auto;margin:0;padding:10px 14px" onclick="recapDate='${d}';go('rekap')">${d.split('-').reverse().join('/')}</button>`).join('')}</div></div>`:'')}
   const [y,m,dd]=recapDate.split('-'),tg=`${dd} ${BLN[+m-1]} ${y}`,T=R.turun,P=R.pagi,S=R.siang,M=R.malam,a=J(M&&M.ac_contact);
   const mis=['turun','pagi','siang','malam'].filter(k=>!R[k]).map(k=>k=='turun'?'Turun Dinas':k[0].toUpperCase()+k.slice(1));
+  const cg=(...w)=>`<colgroup>${w.map(x=>`<col style="width:${x}%">`).join('')}</colgroup>`;
   const ur=(r,first)=>{let h=first?'<b>NORMAL OPS</b>':'';
     if(!r)return h||'<i>- belum diisi -</i>';
     if(first&&!r.transfer_duty)return h;
     return h+`<div><b>TRANSFER OF DUTY →</b></div><pre>${esc(r.transfer_duty)||'OPS NORMAL'}</pre><div><b>JAKARTA FIC MEDAN SECTOR FREQUENCY :</b></div><pre>PRIMARY     : ${esc(r.freq_primary)}\nSECONDARY : ${esc(r.freq_secondary)}</pre>`};
   const uraian=[['00.00',T,1],['01.00',P],['07.00',S],['13.00',M]].map(([j,r,f])=>`<tr><td><b>${j}</b></td><td>${ur(r,f)}</td><td style="text-align:center">${ini(r)}</td></tr>`).join('')+`<tr><td><b>23.59</b></td><td><b>END OF THE DAY</b></td><td></td></tr>`;
   const v=k=>esc(M?M[k]:'');
-  const sh=[['turun','TD'],['pagi','PAGI'],['siang','SIANG'],['malam','MALAM']].filter(([k])=>R[k]);
-  const fas=FAS.map((f,i)=>`<tr><td>${i+1}</td><td>${f}</td>${sh.map(([k])=>{const x=(J(R[k].fasilitas).v||{})[f]||'-';return`<td style="text-align:center;${x!='BAIK'&&x!='-'?'font-weight:700':''}">${esc(x)}</td>`}).join('')}</tr>`).join('');
+  const sh=[['turun','TD'],['pagi','PAGI'],['siang','SIANG'],['malam','MALAM']].filter(([k])=>R[k]),n=sh.length;
+  const fas=FAS.map((f,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${f}</td>${sh.map(([k])=>{const x=(J(R[k].fasilitas).v||{})[f]||'-';return`<td style="text-align:center;${x!='BAIK'&&x!='-'?'font-weight:700':''}">${esc(x)}</td>`}).join('')}</tr>`).join('');
   const cat=sh.filter(([k])=>R[k].catatan_peralatan).map(([k,l])=>`<div>${l}: ${esc(R[k].catatan_peralatan)}</div>`).join('');
-  return ctl+`<div class="noprint">${mis.length?`<div class="sub" style="margin:0 0 8px">Shift belum terisi: ${mis.join(', ')}</div>`:''}<button class="btn" onclick="print()">⬇️ Unduh / Cetak PDF</button><div class="sub" style="text-align:center">Di dialog cetak pilih "Simpan sebagai PDF". Geser tabel ke samping untuk melihat seluruhnya.</div></div>
+  return ctl+`<div class="noprint">${mis.length?`<div class="sub" style="margin:0 0 8px">Shift belum terisi: ${mis.join(', ')}</div>`:''}<button class="btn" onclick="print()">⬇️ Unduh / Cetak PDF</button><div class="sub" style="text-align:center">Di dialog cetak pilih "Simpan sebagai PDF", kertas A4, Potret. Hasilnya otomatis muat satu halaman. Geser tabel ke samping untuk melihat seluruhnya.</div></div>
   <div class="scroll"><div class="sheet">
-  <div class="hd"><img src="icon.svg" width="44" height="44" alt=""><b>AIRNAV INDONESIA</b><div style="flex:1;text-align:center;font-size:15px;font-weight:700">JAKARTA FIC MEDAN SECTOR<br>OPERATIONAL LOGBOOK<br>AIRNAV CABANG MEDAN</div></div>
-  <div class="fl"><table style="flex:2"><tr><th rowspan="4">NAMA DINAS</th><td>1. ${ini(P)}</td></tr><tr><td>2. ${ini(S)}</td></tr><tr><td>3. ${ini(M)}</td></tr><tr><td>4. ${ini(T)}</td></tr><tr><th>TANGGAL</th><td><b>${tg}</b></td></tr></table>
-  <table style="flex:1"><tr><td>TURUN DINAS</td><td>00.00 – 01.00 UTC</td></tr><tr><td>SHIFT PAGI</td><td>01.00 – 07.00 UTC</td></tr><tr><td>SHIFT SIANG</td><td>07.00 – 13.00 UTC</td></tr><tr><td>SHIFT MALAM</td><td>13.00 – 23.59 UTC</td></tr></table></div>
-  <div class="gr"><div><table style="margin-bottom:6px"><tr><th colspan="4">DATA PENERBANGAN — JUMLAH</th></tr><tr><th>DEP</th><th>ARR</th><th>OVER FLYING</th><th>NEGATIVE CTC A/C</th></tr><tr style="text-align:center;font-weight:700"><td>${v('dep')}</td><td>${v('arr')}</td><td>${v('overflying')}</td><td>${v('negatif_ctc')}</td></tr></table>
-  <table><tr><th style="width:12%">JAM (GMT)</th><th>URAIAN</th><th style="width:18%">TTD / PARAF</th></tr>${uraian}</table></div>
-  <div><table style="margin-bottom:6px"><tr><th>A/C CONTACT (TIME UTC)</th><th>JUMLAH</th></tr>${JAM.map((j,i)=>`<tr><td>${j}</td><td style="text-align:center">${esc(a[i]||'')}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td style="text-align:center"><b>${Object.values(a).reduce((t,x)=>t+(+x||0),0)}</b></td></tr></table>
-  <table><tr><th colspan="${2+sh.length}">KONDISI FASILITAS DAN PERALATAN</th></tr><tr><th>No</th><th>Peralatan</th>${sh.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>${fas}<tr><td colspan="${2+sh.length}"><b>Catatan (Kondisi Peralatan):</b>${cat}</td></tr></table></div></div>
+  <div class="hd"><img src="icon.svg" width="40" height="40" alt=""><b>AIRNAV INDONESIA</b><div style="flex:1;text-align:center;font-size:14px;font-weight:700">JAKARTA FIC MEDAN SECTOR<br>OPERATIONAL LOGBOOK<br>AIRNAV CABANG MEDAN</div></div>
+  <div class="fl"><div style="flex:1.5"><table>${cg(26,74)}<tr><th rowspan="4">NAMA DINAS</th><td>1. ${ini(P)}</td></tr><tr><td>2. ${ini(S)}</td></tr><tr><td>3. ${ini(M)}</td></tr><tr><td>4. ${ini(T)}</td></tr><tr><th>TANGGAL</th><td><b>${tg}</b></td></tr></table></div>
+  <div style="flex:1"><table>${cg(46,54)}<tr><td>TURUN DINAS</td><td>00.00 – 01.00 UTC</td></tr><tr><td>SHIFT PAGI</td><td>01.00 – 07.00 UTC</td></tr><tr><td>SHIFT SIANG</td><td>07.00 – 13.00 UTC</td></tr><tr><td>SHIFT MALAM</td><td>13.00 – 23.59 UTC</td></tr></table></div></div>
+  <div class="gr"><div><table style="margin-bottom:5px">${cg(25,25,25,25)}<tr><th colspan="4">DATA PENERBANGAN — JUMLAH</th></tr><tr><th>DEP</th><th>ARR</th><th>OVER FLYING</th><th>NEGATIVE CTC A/C</th></tr><tr style="text-align:center;font-weight:700"><td>${v('dep')}</td><td>${v('arr')}</td><td>${v('overflying')}</td><td>${v('negatif_ctc')}</td></tr></table>
+  <table>${cg(12,68,20)}<tr><th>JAM (GMT)</th><th>URAIAN</th><th>TTD / PARAF</th></tr>${uraian}</table></div>
+  <div><table style="margin-bottom:5px" class="sm">${cg(70,30)}<tr><th>A/C CONTACT (TIME UTC)</th><th>JUMLAH</th></tr>${JAM.map((j,i)=>`<tr><td>${j}</td><td style="text-align:center">${esc(a[i]||'')}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td style="text-align:center"><b>${Object.values(a).reduce((t,x)=>t+(+x||0),0)}</b></td></tr></table>
+  <table class="sm">${cg(7,31,...sh.map(()=>62/n))}<tr><th colspan="${2+n}">KONDISI FASILITAS DAN PERALATAN</th></tr><tr><th>No</th><th>Peralatan</th>${sh.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>${fas}<tr><td colspan="${2+n}"><b>Catatan (Kondisi Peralatan):</b>${cat}</td></tr></table></div></div>
   </div></div>`}
+function fitPrint(){const e=document.querySelector('.sheet');if(!e)return;
+  e.style.zoom=1;e.style.minWidth='0';e.style.width='733px';
+  const k=Math.min(1,1030/e.offsetHeight);
+  if(k<1){e.style.zoom=k;e.style.width=(733/k)+'px'}}
+function unfit(){const e=document.querySelector('.sheet');if(e){e.style.zoom='';e.style.minWidth='';e.style.width=''}}
+addEventListener('beforeprint',fitPrint);addEventListener('afterprint',unfit);
 function detail(id){const r=reps.find(x=>x.id==id),f=J(r.fasilitas),a=J(r.ac_contact);
   A.innerHTML=`<div class="noprint"><button class="btn alt" onclick="go('riwayat')">← Kembali</button></div>
   <h1>JAKARTA FIC MEDAN SECTOR OPERATIONAL LOGBOOK</h1><div class="sub">AIRNAV CABANG MEDAN</div>
