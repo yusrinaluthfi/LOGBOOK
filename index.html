@@ -1,179 +1,103 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4b2e83"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>Logbook FIC Medan</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Logbook ATS-RO Medan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7cc4ff">
 <style>
-:root{--p:#4b2e83;--p2:#7a56c9;--b:#f4ead9;--t:#24173d;--ok:#1e9e8a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--t);background:linear-gradient(160deg,var(--b),#d9c9f0 70%,#b9a3e3) fixed;min-height:100vh}
-#app{max-width:560px;margin:auto;padding:16px 14px 110px}
-h1{font-size:19px;margin:6px 0 2px;line-height:1.25}h2{font-size:17px;margin:18px 0 8px}
-.sub{font-size:13px;opacity:.7}
-.card{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 6px 20px rgba(75,46,131,.1);animation:in .3s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));margin:10px 0;cursor:pointer}
-.btn.alt{background:rgba(255,255,255,.7);color:var(--p)}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #cdbfe6;border-radius:12px;font:inherit;background:rgba(255,255,255,.85);color:var(--t)}
-textarea{min-height:90px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip input{display:none}.chip span{display:block;padding:10px 14px;border-radius:20px;background:#fff9;border:1px solid #cdbfe6;font-weight:600}
-.chip input:checked+span{background:var(--p);color:#fff;border-color:var(--p)}
-.stat{text-align:center}.stat b{font-size:26px;color:var(--p);display:block}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #fff}
-nav button{background:none;border:0;font:inherit;font-size:12px;color:#6b5a8e;padding:6px 6px;min-width:54px}
-nav button.on{color:var(--p);font-weight:700}
-nav .fab{background:linear-gradient(135deg,var(--p),var(--ok));color:#fff;border-radius:50%;width:60px;height:60px;font-size:30px;margin-top:-30px;box-shadow:0 6px 18px rgba(75,46,131,.4);min-width:0;padding:0}
-.empty{text-align:center;padding:36px 10px;opacity:.7}
-.load{text-align:center;padding:40px}.load:after{content:"";display:inline-block;width:30px;height:30px;border:4px solid #cdbfe6;border-top-color:var(--p);border-radius:50%;animation:s .8s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--t);color:#fff;padding:12px 18px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%}
-#toast.on{opacity:1}
-.row{display:flex;justify-content:space-between;gap:8px}.tag{font-size:12px;background:#7a56c922;color:var(--p);padding:2px 9px;border-radius:10px}
-.pre{white-space:pre-wrap;background:#fff8;padding:10px;border-radius:10px;font-size:14px}
-.scroll{overflow-x:auto;background:#fff;border-radius:12px;padding:10px;margin:10px 0}
-.sheet{width:733px;min-width:733px;font:10px/1.25 Arial,sans-serif;color:#000;background:#fff}
-.sheet table{width:100%;border-collapse:collapse;table-layout:fixed;break-inside:avoid}
-.sheet td,.sheet th{border:1px solid #222;padding:2px 4px;vertical-align:top;overflow-wrap:anywhere}
-.sheet th{background:#ece6f7;text-align:center}
-.sheet tr{break-inside:avoid}
-.sheet .sm td,.sheet .sm th{font-size:8px;padding:2px}
-.sheet pre{margin:1px 0;white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
-.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:5px}
-.sheet .fl{display:flex;gap:5px;margin-bottom:5px}
-.sheet .gr{display:grid;grid-template-columns:58% 1fr;gap:5px;align-items:start}
-@media print{@page{size:A4 portrait;margin:0}html,body{background:#fff!important}#app{max-width:none;padding:8mm;margin:0}.scroll{overflow:visible;padding:0;margin:0;border-radius:0}.sheet{min-width:0;break-inside:avoid}.sheet th,.sheet img{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.noprint{display:none!important}.card{box-shadow:none;backdrop-filter:none;background:#fff}}
+:root{--ink:#12304a;--ac:#5b8def;--ac2:#8b6cf0}*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff1ff,#e9e4ff) fixed;min-height:100vh;padding-bottom:150px}
+main{padding:16px;max-width:640px;margin:auto}h2,h3{margin:0 0 8px}
+.c{background:#ffffffa6;backdrop-filter:blur(12px);border:1px solid #fff9;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 6px 24px #5b8def22}
+#app>*{animation:f .3s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #b9d3f0;background:#fffe;margin:4px 0;color:var(--ink)}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:600;min-height:48px}button:disabled{opacity:.6}
+button.g{background:#fff;color:var(--ac);border:1px solid var(--ac)}button.d{background:#e5484d}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffd;backdrop-filter:blur(14px);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--ink);font-size:13px;border:0;margin:0;opacity:.6}nav button.on{color:var(--ac);opacity:1}
+#fab{position:fixed;right:16px;bottom:84px;width:auto;border-radius:30px;padding:0 22px;box-shadow:0 8px 20px #5b8def55;display:none}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:14px;color:#fff;opacity:0;transition:.3s;z-index:9;max-width:90%;text-align:center}
+#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff8;z-index:8}
+#ld i{width:44px;height:44px;border:5px solid #cfe0ff;border-top-color:var(--ac);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sm{font-size:13px;opacity:.75}.fr{background:#fff6}
+canvas.sig{width:100%;height:140px;background:#fff;border:1px dashed var(--ac);border-radius:12px;touch-action:none}
+.chip{display:inline-block;background:#fff;border-radius:10px;padding:4px 10px;margin:2px;font-size:14px}
 </style></head><body>
-<div id="app"><div class="load"></div></div><div id="toast"></div>
+<main id="app"></main><button id="fab" onclick="edit=0;F=null;go('in')">+ Tambah data</button>
+<nav style="display:none"><button data-t="in" onclick="edit=0;F=null;go('in')">📝<br>Input</button><button data-t="dash" onclick="go('dash')">📊<br>Dashboard</button><button data-t="data" onclick="go('data')">🗂<br>Data</button><button data-t="me" onclick="go('me')">👤<br>Akun</button></nav>
+<div id="toast"></div><div id="ld"><i></i></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbwkUQzEcfAYOrkkB5JgWChrvqmMMBnLh28cJZbfFS6tl5rr3BbgPRfi1p2RkVb4HaZdPg/exec';
-const CLIENT_ID='466008670877-b1v0m2kqi72k8p8nvsfd1t0q5jdu8cm5.apps.googleusercontent.com';
-const SHIFT=['Pagi 01.00-07.00 UTC','Siang 07.00-13.00 UTC','Malam 13.00-01.00 UTC','Turun Dinas 00.00-01.00 UTC'];
-const FAS=['RADIO HF','SELCALL','VCCS','KOMPUTER','HP KOORDINASI','AFTN (WIMMYSYW)','RADAR DISPLAY'];
-const STAT=['BAIK','LAMBAT','KENDALA','U/S'];
-const p2=n=>String(n).padStart(2,'0');
-const JAM=[...Array(24)].map((_,i)=>i==0?'00.00-01.00':i==23?'23.01-23.59':`${p2(i)}.01-${p2(i+1)}.00`);
-const $=s=>document.querySelector(s),A=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const J=s=>{try{return JSON.parse(s)||{}}catch(e){return{}}};
-let tok=localStorage.tok||'',role=localStorage.role||'member',me=null,admin=false,users=[],reps=[],tab='home';
-function toast(m){const t=$('#toast');t.textContent=m;t.className='on';setTimeout(()=>t.className='',2600)}
-const load=()=>A.innerHTML='<div class="load"></div>';
-async function api(a,x={}){
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({a,token:tok,...x})});
-  const j=await r.json();if(!j.ok)throw new Error(j.err);return j}
-function logout(){localStorage.removeItem('tok');tok='';login()}
-function login(){
-  A.innerHTML=`<h1>FIC MEDAN SECTOR OPERATIONAL LOGBOOK</h1><div class="sub">AirNav Kantor Cabang Medan</div>
-  <div class="card"><h2>Masuk sebagai</h2><div class="g2">
-  <button class="btn ${role=='member'?'':'alt'}" id="rm">Member</button><button class="btn ${role=='admin'?'':'alt'}" id="ra">Admin</button></div>
-  <p class="sub">Lalu masuk dengan akun Google Anda.</p><div id="gb" style="display:flex;justify-content:center;margin:10px 0"></div></div>`;
-  $('#rm').onclick=()=>{role=localStorage.role='member';login()};$('#ra').onclick=()=>{role=localStorage.role='admin';login()};
-  const init=()=>{if(!window.google)return setTimeout(init,300);
-    google.accounts.id.initialize({client_id:CLIENT_ID,callback:r=>{tok=localStorage.tok=r.credential;start()}});
-    google.accounts.id.renderButton($('#gb'),{theme:'outline',size:'large',text:'signin_with',width:260})};init()}
-async function start(){
-  load();
-  try{const r=await api('me');admin=r.admin;me=r.user;
-    if(role=='admin'&&!admin){toast('Akun ini bukan admin');role=localStorage.role='member'}
-    if(role=='admin'&&admin)role='admin';
-    if(!me&&!admin)return daftar();
-    await refresh();go('home')}
-  catch(e){toast(e.message);login()}}
-function daftar(){
-  A.innerHTML=`<h1>Lengkapi data diri</h1><div class="card"><label>Kode Nama / Inisial</label><input id="in" maxlength="6" placeholder="mis. DWI" style="text-transform:uppercase">
-  <label>Nama Lengkap</label><input id="nm"><button class="btn" id="sv">Simpan &amp; Lanjut</button></div>`;
-  $('#sv').onclick=async()=>{try{await api('daftar',{inisial:$('#in').value,nama:$('#nm').value});start()}catch(e){toast(e.message)}}}
-async function refresh(){const[u,l]=await Promise.all([api('users'),api('list')]);users=u.users;reps=l.data.map(r=>{if(String(r.tanggal).includes('T')){const d=new Date(r.tanggal);r.tanggal=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`}return r})}
-function nav(){return`<nav><button data-t="home" class="${tab=='home'?'on':''}">🏠<br>Beranda</button><button data-t="riwayat" class="${tab=='riwayat'?'on':''}">📋<br>Riwayat</button><button class="fab" data-t="add">+</button><button data-t="rekap" class="${tab=='rekap'?'on':''}">📄<br>Rekap</button><button data-t="akun" class="${tab=='akun'?'on':''}">👤<br>Akun</button></nav>`}
-function go(t,d){tab=t;window.scrollTo(0,0);
-  A.innerHTML=(t=='home'?home():t=='riwayat'?riwayat():t=='rekap'?rekapView():t=='akun'?akun():form(d))+(t=='add'?'':nav());
-  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-  if(t=='add')bindForm(d);
-  if(t=='rekap'&&$('#rd'))$('#rd').onchange=()=>{recapDate=$('#rd').value;go('rekap')};
-  document.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>detail(c.dataset.id))}
-function card(r){return`<div class="card" data-id="${r.id}" style="cursor:pointer"><div class="row"><b>${esc(r.tanggal)}</b><span class="tag">${esc(r.shift.split(' ')[0])}</span></div><div class="sub">${esc(r.shift)}</div><div>${esc(r.inisial)}</div></div>`}
-function home(){
-  const m=new Date().toISOString().slice(0,7),mm=reps.filter(r=>r.tanggal.startsWith(m)),S=k=>mm.reduce((a,r)=>a+(+r[k]||0),0);
-  return`<h1>Halo, ${esc(me?me.nama:'Admin')} 👋</h1><div class="sub">Ringkasan bulan ini</div>
-  <div class="g2"><div class="card stat"><b>${mm.length}</b>Laporan shift</div><div class="card stat"><b>${S('dep')}</b>Departure</div><div class="card stat"><b>${S('arr')}</b>Arrival</div><div class="card stat"><b>${S('overflying')}</b>Over Flying</div></div>
-  <h2>Terbaru</h2>${reps.length?reps.slice(0,5).map(card).join(''):'<div class="empty">Belum ada data.<br>Tekan tombol + untuk menambah.</div>'}`}
-function riwayat(){return`<h1>Riwayat</h1>${reps.length?reps.map(card).join(''):'<div class="empty">Belum ada data.</div>'}`}
-function akun(){return`<h1>Akun</h1><div class="card"><b>${esc(me?me.nama:'Admin')}</b><div class="sub">${esc(me?me.inisial:'')} · ${admin&&role=='admin'?'Admin':'Member'}</div></div><button class="btn alt" id="ed">Ubah data diri</button><button class="btn" onclick="logout()">Keluar</button>`}
+const U='ISI_URL_WEB_APP',CID='ISI_CLIENT_ID.apps.googleusercontent.com';
+const EQ=['ADPS/AMSC','D/S','TELEPON','KOMPUTER','PRINTER','INTERNET','TABLET','JAM'],SFT={pagi:'Pagi (01.00–07.00 UTC)',siang:'Siang (07.00–13.00 UTC)',malam:'Malam (13.00–01.00 UTC)'};
+const SK=['FPL','DEP','ARR','DLA','CHG','CNL','SDOM','SINT','UDOM','UINT','UEXTRA','UMIL','RTB','RTA','DIVERT'],SL=['Message FPL','Message DEP','Message ARR','Message DLA','Message CHG','Message CNL','Schedule DOM','Schedule INT','Unschedule DOM','Unschedule INT','Unschedule EXTRA','Unschedule MIL/POL','Case RTB','Case RTA','Case DIVERT'];
+let tok=localStorage.tok,me=JSON.parse(localStorage.me||'null'),F=null,edit=0,ch=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function toast(m,ok=1){const t=$('#toast');t.textContent=m;t.style.background=ok?'#2fb67c':'#e5484d';t.style.opacity=1;setTimeout(()=>t.style.opacity=0,3500)}
+const busy=b=>$('#ld').style.display=b?'flex':'none';
+async function api(a,d){const r=await fetch(U,{method:'POST',body:JSON.stringify({token:tok,a,d})}),j=await r.json();if(!j.ok)throw new Error(j.err);return j.d}
+const expired=()=>{try{return JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1e3<Date.now()}catch(e){return 1}};
 
-let recapDate=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const BLN=['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
-const sk=r=>r.shift.startsWith('Pagi 00')?'turun':r.shift.split(' ')[0].toLowerCase();
-const ini=r=>r?esc(r.inisial.split(',').join(' / ')):'';
-function rekapView(){
-  const R={};reps.filter(r=>r.tanggal==recapDate).forEach(r=>{const k=sk(r);if(!R[k])R[k]=r});
-  const ctl=`<div class="noprint"><h1>Rekap Harian</h1><div class="sub">Gabungan semua shift dalam satu hari</div><div class="card"><label>Tanggal</label><input type="date" id="rd" value="${recapDate}"></div></div>`;
-  if(!Object.keys(R).length){const ds=[...new Set(reps.map(r=>r.tanggal))].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse().slice(0,10);
-    return ctl+'<div class="empty noprint">Belum ada data untuk tanggal ini.</div>'+(ds.length?`<div class="card noprint"><b>Tanggal yang sudah ada datanya</b><div class="chips" style="margin-top:8px">${ds.map(d=>`<button class="btn alt" style="width:auto;margin:0;padding:10px 14px" onclick="recapDate='${d}';go('rekap')">${d.split('-').reverse().join('/')}</button>`).join('')}</div></div>`:'')}
-  const [y,m,dd]=recapDate.split('-'),tg=`${dd} ${BLN[+m-1]} ${y}`,T=R.turun,P=R.pagi,S=R.siang,M=R.malam,a=J(M&&M.ac_contact);
-  const mis=['turun','pagi','siang','malam'].filter(k=>!R[k]).map(k=>k=='turun'?'Turun Dinas':k[0].toUpperCase()+k.slice(1));
-  const cg=(...w)=>`<colgroup>${w.map(x=>`<col style="width:${x}%">`).join('')}</colgroup>`;
-  const ur=(r,first)=>{let h=first?'<b>NORMAL OPS</b>':'';
-    if(!r)return h||'<i>- belum diisi -</i>';
-    if(first&&!r.transfer_duty)return h;
-    return h+`<div><b>TRANSFER OF DUTY →</b></div><pre>${esc(r.transfer_duty)||'OPS NORMAL'}</pre><div><b>JAKARTA FIC MEDAN SECTOR FREQUENCY :</b></div><pre>PRIMARY     : ${esc(r.freq_primary)}\nSECONDARY : ${esc(r.freq_secondary)}</pre>`};
-  const uraian=[['00.00',T,1],['01.00',P],['07.00',S],['13.00',M]].map(([j,r,f])=>`<tr><td><b>${j}</b></td><td>${ur(r,f)}</td><td style="text-align:center">${ini(r)}</td></tr>`).join('')+`<tr><td><b>23.59</b></td><td><b>END OF THE DAY</b></td><td></td></tr>`;
-  const v=k=>esc(M?M[k]:'');
-  const sh=[['turun','TD'],['pagi','PAGI'],['siang','SIANG'],['malam','MALAM']].filter(([k])=>R[k]),n=sh.length;
-  const fas=FAS.map((f,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${f}</td>${sh.map(([k])=>{const x=(J(R[k].fasilitas).v||{})[f]||'-';return`<td style="text-align:center;${x!='BAIK'&&x!='-'?'font-weight:700':''}">${esc(x)}</td>`}).join('')}</tr>`).join('');
-  const cat=sh.filter(([k])=>R[k].catatan_peralatan).map(([k,l])=>`<div>${l}: ${esc(R[k].catatan_peralatan)}</div>`).join('');
-  return ctl+`<div class="noprint">${mis.length?`<div class="sub" style="margin:0 0 8px">Shift belum terisi: ${mis.join(', ')}</div>`:''}<button class="btn" onclick="print()">⬇️ Unduh / Cetak PDF</button><div class="sub" style="text-align:center">Di dialog cetak pilih "Simpan sebagai PDF", kertas A4, Potret. Hasilnya otomatis muat satu halaman. Geser tabel ke samping untuk melihat seluruhnya.</div></div>
-  <div class="scroll"><div class="sheet">
-  <div class="hd"><img src="icon.svg" width="40" height="40" alt=""><b>AIRNAV INDONESIA</b><div style="flex:1;text-align:center;font-size:14px;font-weight:700">JAKARTA FIC MEDAN SECTOR<br>OPERATIONAL LOGBOOK<br>AIRNAV CABANG MEDAN</div></div>
-  <div class="fl"><div style="flex:1.5"><table>${cg(26,74)}<tr><th rowspan="4">NAMA DINAS</th><td>1. ${ini(P)}</td></tr><tr><td>2. ${ini(S)}</td></tr><tr><td>3. ${ini(M)}</td></tr><tr><td>4. ${ini(T)}</td></tr><tr><th>TANGGAL</th><td><b>${tg}</b></td></tr></table></div>
-  <div style="flex:1"><table>${cg(46,54)}<tr><td>TURUN DINAS</td><td>00.00 – 01.00 UTC</td></tr><tr><td>SHIFT PAGI</td><td>01.00 – 07.00 UTC</td></tr><tr><td>SHIFT SIANG</td><td>07.00 – 13.00 UTC</td></tr><tr><td>SHIFT MALAM</td><td>13.00 – 23.59 UTC</td></tr></table></div></div>
-  <div class="gr"><div><table style="margin-bottom:5px">${cg(25,25,25,25)}<tr><th colspan="4">DATA PENERBANGAN — JUMLAH</th></tr><tr><th>DEP</th><th>ARR</th><th>OVER FLYING</th><th>NEGATIVE CTC A/C</th></tr><tr style="text-align:center;font-weight:700"><td>${v('dep')}</td><td>${v('arr')}</td><td>${v('overflying')}</td><td>${v('negatif_ctc')}</td></tr></table>
-  <table>${cg(12,68,20)}<tr><th>JAM (GMT)</th><th>URAIAN</th><th>TTD / PARAF</th></tr>${uraian}</table></div>
-  <div><table style="margin-bottom:5px" class="sm">${cg(70,30)}<tr><th>A/C CONTACT (TIME UTC)</th><th>JUMLAH</th></tr>${JAM.map((j,i)=>`<tr><td>${j}</td><td style="text-align:center">${esc(a[i]||'')}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td style="text-align:center"><b>${Object.values(a).reduce((t,x)=>t+(+x||0),0)}</b></td></tr></table>
-  <table class="sm">${cg(7,31,...sh.map(()=>62/n))}<tr><th colspan="${2+n}">KONDISI FASILITAS DAN PERALATAN</th></tr><tr><th>No</th><th>Peralatan</th>${sh.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>${fas}<tr><td colspan="${2+n}"><b>Catatan (Kondisi Peralatan):</b>${cat}</td></tr></table></div></div>
-  </div></div>`}
-function fitPrint(){const e=document.querySelector('.sheet');if(!e)return;
-  e.style.zoom=1;e.style.minWidth='0';e.style.width='733px';
-  const k=Math.min(1,1030/e.offsetHeight);
-  if(k<1){e.style.zoom=k;e.style.width=(733/k)+'px'}}
-function unfit(){const e=document.querySelector('.sheet');if(e){e.style.zoom='';e.style.minWidth='';e.style.width=''}}
-addEventListener('beforeprint',fitPrint);addEventListener('afterprint',unfit);
-function detail(id){const r=reps.find(x=>x.id==id),f=J(r.fasilitas),a=J(r.ac_contact);
-  A.innerHTML=`<div class="noprint"><button class="btn alt" onclick="go('riwayat')">← Kembali</button></div>
-  <h1>JAKARTA FIC MEDAN SECTOR OPERATIONAL LOGBOOK</h1><div class="sub">AIRNAV CABANG MEDAN</div>
-  <div class="card"><b>${esc(r.tanggal)}</b> · ${esc(r.shift)}<br>Nama dinas: ${esc(r.inisial)}<br>Pengisi: ${esc(r.nama_pengisi)}</div>
-  ${(r.shift.startsWith('Malam')||r.dep||r.arr||r.overflying||r.negatif_ctc)?`<div class="card"><div class="g2"><div>DEP: <b>${esc(r.dep)}</b></div><div>ARR: <b>${esc(r.arr)}</b></div><div>Over Flying: <b>${esc(r.overflying)}</b></div><div>Negative CTC A/C: <b>${esc(r.negatif_ctc)}</b></div></div></div>`:''}
-  <div class="card"><b>Detail Transfer of Duty</b><div class="pre">${esc(r.transfer_duty)||'-'}</div><b>Frekuensi Jakarta FIC Medan Sector</b><div class="pre">Primary: ${esc(r.freq_primary)||'-'}\nSecondary: ${esc(r.freq_secondary)||'-'}</div></div>
-  ${Object.keys(a).length?`<div class="card"><b>A/C Contact (UTC)</b>${JAM.map((j,i)=>a[i]?`<div class="row"><span>${j}</span><b>${esc(a[i])}</b></div>`:'').join('')}<div class="row"><span>TOTAL</span><b>${Object.values(a).reduce((s,v)=>s+(+v||0),0)}</b></div></div>`:''}
-  <div class="card"><b>Kondisi Fasilitas &amp; Peralatan</b>${f.v?FAS.map((k,i)=>`<div class="row"><span>${i+1}. ${k}</span><b>${esc(f.v[k]||'-')}</b></div>`).join(''):((f.s||[]).map((v,i)=>v?`<div>${i+1}. ${esc(v)}</div>`:'').join('')||'-')}<div class="sub">Catatan: ${esc(r.catatan_peralatan)||'-'}</div></div>
-  <div class="noprint">${admin&&role=='admin'?`<button class="btn" onclick="go('add',reps.find(x=>x.id=='${r.id}'))">Edit data</button>`:''}<button class="btn alt" onclick="print()">Ekspor PDF / Cetak</button></div>`}
-function form(d={}){d=d||{};const sel=(d.inisial||'').split(',').filter(Boolean),f=J(d.fasilitas),a=J(d.ac_contact);
-  const n=(k,l)=>`<div><label>${l}</label><input type="number" min="0" inputmode="numeric" id="${k}" value="${esc(d[k]||'')}"></div>`;
-  return`<h1>${d.id?'Edit data':'Tambah data shift'}</h1>
-  <div class="card"><label>Tanggal</label><input type="date" id="tgl" value="${d.tanggal||new Date().toISOString().slice(0,10)}">
-  <label>Shift</label><select id="shf">${SHIFT.map(s=>`<option ${d.shift==s?'selected':''}>${s}</option>`).join('')}</select>
-  <label>Nama dinas (pilih inisial)</label><div class="chips">${users.map(u=>`<label class="chip"><input type="checkbox" value="${esc(u.inisial)}" ${sel.includes(u.inisial)?'checked':''}><span>${esc(u.inisial)}</span></label>`).join('')||'<span class="sub">Belum ada member terdaftar</span>'}</div></div>
-  <div class="card" id="fdb"><b>Data Penerbangan (shift Malam)</b><div class="g2">${n('dep','DEP')}${n('arr','ARR')}${n('overflying','Over Flying')}${n('negatif_ctc','Negative CTC A/C')}</div></div>
-  <div class="card"><label>Detail Transfer of Duty</label><textarea id="td">${esc(d.transfer_duty||'')}</textarea>
-  <label>Jakarta FIC Medan Sector Frequency</label><div class="g2"><div><label>Primary</label><input id="fp" value="${esc(d.freq_primary||'13357 KHz')}"></div><div><label>Secondary</label><input id="fs" value="${esc(d.freq_secondary||'10054 KHz')}"></div></div></div>
-  <div class="card" id="acb"><b>A/C Contact per jam (shift Malam)</b><div class="g2">${JAM.map((j,i)=>`<div><label>${j}</label><input type="number" min="0" inputmode="numeric" class="ac" data-i="${i}" value="${esc(a[i]||'')}"></div>`).join('')}</div></div>
-  <div class="card"><b>Kondisi Fasilitas &amp; Peralatan</b>${FAS.map((k,i)=>`<label>${i+1}. ${k}</label><select class="fs" data-k="${k}"><option value="">— Pilih —</option>${STAT.map(x=>`<option ${(f.v||{})[k]==x?'selected':''}>${x}</option>`).join('')}</select>`).join('')}
-  <label>Catatan kondisi peralatan</label><textarea id="cp">${esc(d.catatan_peralatan||'')}</textarea></div>
-  <button class="btn" id="sv">Simpan</button><button class="btn alt" onclick="go('home')">Batal</button>`}
-function bindForm(d){d=d||{};
-  const t=()=>{const m=$('#shf').value.startsWith('Malam');$('#acb').style.display=m?'block':'none';$('#fdb').style.display=m?'block':'none'};$('#shf').onchange=t;t();
-  $('#sv').onclick=async()=>{
-    const ini=[...document.querySelectorAll('.chip input:checked')].map(c=>c.value).join(',');
-    if(!ini)return toast('Pilih minimal satu inisial');
-    const v={};let kosong=false;document.querySelectorAll('.fs').forEach(x=>{v[x.dataset.k]=x.value;if(!x.value)kosong=true});if(kosong)return toast('Lengkapi kondisi semua fasilitas');const m=$('#shf').value.startsWith('Malam');
-    const ac={};document.querySelectorAll('.ac').forEach(x=>{if(x.value!=='')ac[x.dataset.i]=x.value});
-    const o={id:d.id||'',tanggal:$('#tgl').value,shift:$('#shf').value,inisial:ini,dep:m?$('#dep').value:'',arr:m?$('#arr').value:'',overflying:m?$('#overflying').value:'',negatif_ctc:m?$('#negatif_ctc').value:'',transfer_duty:$('#td').value,freq_primary:$('#fp').value,freq_secondary:$('#fs').value,ac_contact:$('#shf').value.startsWith('Malam')?JSON.stringify(ac):'{}',fasilitas:JSON.stringify({v}),catatan_peralatan:$('#cp').value};
-    const b=$('#sv');b.disabled=true;b.textContent='Menyimpan…';
-    try{await api('simpan',{d:o});await refresh();toast('Tersimpan ✓');go('home')}catch(e){toast(e.message);b.disabled=false;b.textContent='Simpan'}}}
-document.addEventListener('click',e=>{if(e.target.id=='ed')daftar()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-tok?start():login();
+async function boot(){busy(1);
+ try{if(!tok||(expired()&&navigator.onLine))return login();me=await api('me');localStorage.me=JSON.stringify(me)}
+ catch(e){if(e.message=='AUTH')return login();if(!(e instanceof TypeError)||!me){busy(0);$('#app').innerHTML='<div class=c>'+e.message+'</div>';return}}
+ busy(0);$('nav').style.display='flex';if(!me.prof&&me.role=='member')return reg();go('in');flush()}
+function login(){busy(0);$('nav').style.display='none';$('#fab').style.display='none';
+ $('#app').innerHTML='<div class=c><h2>ATS-RO Logbook Medan</h2><p class=sm>Masuk dengan akun Google yang sudah didaftarkan.</p><div id=gb></div></div>';
+ google.accounts.id.initialize({client_id:CID,callback:r=>{tok=r.credential;localStorage.tok=tok;boot()}});google.accounts.id.renderButton($('#gb'),{theme:'outline',size:'large'})}
+function reg(){$('nav').style.display='none';$('#fab').style.display='none';
+ const o=me.all.filter(a=>!me.taken.includes(a[0])).map(a=>`<option value="${a[0]}">${a[0]} – ${a[1]}</option>`).join('');
+ $('#app').innerHTML=`<div class=c><h2>Lengkapi profil</h2><select id=ri><option value="">Pilih inisial &amp; nama</option>${o}</select><p class=sm>Tanda tangan (cukup sekali, dipakai di setiap shift):</p><canvas class=sig id=sg></canvas><button class=g onclick="pad(1)">Hapus tanda tangan</button><button onclick="sreg()">Simpan profil</button></div>`;pad()}
+function pad(clr){const c=$('#sg'),x=c.getContext('2d');if(clr){x.clearRect(0,0,c.width,c.height);c.dataset.d='';return}
+ c.width=c.offsetWidth*2;c.height=280;x.lineWidth=4;x.lineCap='round';let on=0;const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]};
+ c.onpointerdown=e=>{on=1;x.beginPath();x.moveTo(...p(e));c.dataset.d=1};c.onpointermove=e=>{if(on){x.lineTo(...p(e));x.stroke()}};c.onpointerup=c.onpointerleave=()=>on=0}
+async function sreg(){const c=$('#sg'),i=$('#ri').value;if(!i)return toast('Pilih inisial dulu',0);if(!c.dataset.d)return toast('Tanda tangan masih kosong',0);
+ busy(1);try{await api('reg',{ini:i,ttd:c.toDataURL('image/png')});toast('Profil tersimpan');await boot()}catch(e){busy(0);toast(e.message,0)}}
+
+function go(t){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#fab').style.display=t=='in'?'none':'block';({in:vin,dash:vdash,data:vdata,me:vme})[t]();scrollTo(0,0)}
+
+function vin(){const f=F||{tgl:today(),shift:'pagi',pers:['','',''],alat:EQ.map(_=>'BERFUNGSI'),pen:[],cat:[''],sum:{}};F=null;
+ const mem=me.members.map(m=>`<option value="${m[0]}">${m[0]} – ${m[1]}</option>`).join(''),st=['BERFUNGSI','RUSAK','ERROR'];
+ $('#app').innerHTML=`<div class=c><h3>${edit?'Ubah data':'Input shift'}</h3><input type=date id=tgl value="${f.tgl}"><select id=shift>${Object.entries(SFT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>${[0,1,2].map(i=>`<select id=p${i}><option value="">Petugas ${i+1}</option>${mem}</select>`).join('')}</div>
+<div class=c><h3>Status peralatan</h3><div class=row>${EQ.map((e,i)=>`<label class=sm>${e}<select id=a${i}>${st.map(s=>`<option>${s}</option>`).join('')}</select></label>`).join('')}</div></div>
+<div class=c><h3>Penerbangan</h3><div id=fl></div><button class=g onclick="addf()">+ Baris penerbangan</button></div>
+<div class=c><h3>Catatan kejadian</h3><div id=ct></div><button class=g onclick="addc()">+ Baris catatan</button></div><div class=c id=sm></div><button id=sv onclick="sub()">Simpan</button>`;
+ $('#shift').value=f.shift;f.pers.forEach((v,i)=>$('#p'+i).value=v);f.alat.forEach((v,i)=>$('#a'+i).value=v);
+ f.pen.forEach(r=>addf(r));(f.cat.length?f.cat:['']).forEach(t=>addc(t));$('#shift').onchange=()=>smry();smry(f.sum)}
+function addf(r=[]){if($$('.fr').length>=10)return toast('Maksimal 10 baris penerbangan',0);
+ const ph=['Type (mis. (DOM) UNSCHEDULE)','ACID / REG','Dari (mis. WIMM)','Tujuan (mis. WIBL)','ATD / Time (mis. 0325)','FA / FC / SC / Remarks'],d=document.createElement('div');d.className='fr c';
+ d.innerHTML=ph.map((p,i)=>`<input placeholder="${p}" value="${r[i]||''}">`).join('')+`<select>${$('#p0').innerHTML.replace('Petugas 1','Diisi oleh')}</select><button class=g onclick="this.parentNode.remove()">Hapus baris</button>`;
+ $('#fl').append(d);d.querySelector('select').value=r[6]||''}
+function addc(t=''){if($$('.ct').length>=5)return toast('Maksimal 5 baris catatan',0);const x=document.createElement('textarea');x.className='ct';x.rows=2;x.placeholder='Catatan kejadian shift ini';x.value=t;$('#ct').append(x)}
+function smry(s){const m=$('#shift').value=='malam';$('#sm').style.display=m?'block':'none';if(!m||$('#sm').innerHTML)return;s=s||{};
+ $('#sm').innerHTML='<h3>Daily summary (wajib, shift malam)</h3><div class=row>'+SK.map((k,i)=>`<label class=sm>${SL[i]}<input type=number min=0 step=1 inputmode=numeric data-k="${k}" value="${s[k]??''}"></label>`).join('')+'</div>'}
+async function sub(){const g=i=>$('#'+i).value,
+ en={tgl:g('tgl'),shift:g('shift'),pers:[0,1,2].map(i=>g('p'+i)),alat:EQ.map((_,i)=>g('a'+i)),pen:$$('.fr').map(r=>[...r.querySelectorAll('input,select')].map(x=>x.value.trim())).filter(r=>r[0]||r[1]||r[2]),cat:$$('.ct').map(x=>x.value.trim()).filter(Boolean)};
+ if(!en.tgl)return toast('Pilih tanggal',0);if(en.pers.includes('')||new Set(en.pers).size<3)return toast('Pilih 3 petugas yang berbeda',0);if(!en.cat.length)return toast('Catatan tidak boleh kosong',0);
+ if(en.shift=='malam'){en.sum={};for(const i of $$('[data-k]')){const v=i.value===''?NaN:+i.value;if(!(Number.isInteger(v)&&v>=0))return toast('Daily summary: isi angka ≥ 0 ('+i.dataset.k+')',0);en.sum[i.dataset.k]=v}}
+ const b=$('#sv');b.disabled=1;b.textContent='Menyimpan…';
+ try{await api('save',{en});toast('Berhasil disimpan ke spreadsheet');edit=0;go('dash')}
+ catch(e){if(e instanceof TypeError){const q=JSON.parse(localStorage.q||'[]');q.push({en});localStorage.q=JSON.stringify(q);toast('Offline: tersimpan di HP, terkirim otomatis saat online');edit=0;go('in')}
+  else{if(e.message=='AUTH')return login();toast('Gagal: '+e.message,0);b.disabled=0;b.textContent='Simpan'}}}
+async function flush(){let q=JSON.parse(localStorage.q||'[]');
+ while(q.length){try{await api('save',q[0]);q.shift();toast('Data offline terkirim')}catch(e){if(e instanceof TypeError)break;if(e.message=='AUTH'){login();break}q.shift();toast('Data offline ditolak: '+e.message,0)}localStorage.q=JSON.stringify(q)}
+ localStorage.q=JSON.stringify(q)}
+addEventListener('online',()=>{if(me)flush()});
+
+const G=[['Message',1,['FPL','DEP','ARR','DLA','CHG','CNL']],['Validation',7,['DOM','INT','EXTRA','MIL/POL']],['Case',11,['RTB','RTA','DIVERT']]],col=['#5b8def','#8b6cf0','#22c1c3','#f5a524','#e5484d','#2fb67c'];
+async function vdash(){const b=window.bln||today().slice(0,7);
+ $('#app').innerHTML=`<div class=c><input type=month id=bl value="${b}" onchange="bln=this.value;vdash()"></div><div id=dd class=c>Memuat…</div>`;
+ try{const r=await api('dash',{bln:b});
+  if(!r.rows.length||r.tot.slice(1).every(x=>!+x)){$('#dd').innerHTML='<div style="text-align:center;padding:24px" class=sm>📭<br>Belum ada daily summary bulan ini</div>';return}
+  $('#dd').remove();$('#app').insertAdjacentHTML('beforeend',G.map(([n,s,L],gi)=>`<div class=c><h3>${n} (total bulan ini)</h3>${L.map((l,i)=>`<span class=chip>${l}: <b>${+r.tot[s+i]||0}</b></span>`).join('')}<canvas id=c${gi} height=200></canvas></div>`).join(''));
+  ch.forEach(c=>c.destroy());
+  ch=G.map(([n,s,L],gi)=>new Chart($('#c'+gi),{type:'line',data:{labels:r.rows.map((_,i)=>i+1),datasets:L.map((l,i)=>({label:l,data:r.rows.map(x=>+x[s+i]||0),borderColor:col[i],backgroundColor:col[i],tension:.3,pointRadius:1}))},options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true}}}}))
+ }catch(e){$('#dd').innerHTML=e instanceof TypeError?'Butuh koneksi internet untuk dashboard':e.message}}
+async function vdata(){const d=window.dtv||today();
+ $('#app').innerHTML=`<div class=c><input type=date value="${d}" onchange="dtv=this.value;vdata()"></div><div id=dl class=c>Memuat…</div>`;
+ try{const r=await api('get',{tgl:d});window.L=r;
+  $('#dl').outerHTML=r.length?r.map((e,i)=>`<div class=c><b>${SFT[e.shift]}</b><div class=sm>${e.pers.join(', ')} • ${e.pen.length} penerbangan</div>${me.role=='admin'?`<div class=row><button class=g onclick="ed(${i})">Ubah</button><button class=d onclick="dl(${i})">Hapus</button></div>`:''}</div>`).join(''):'<div class=c style="text-align:center"><span class=sm>📭<br>Belum ada data pada tanggal ini</span></div>'
+ }catch(e){$('#dl').innerHTML=e instanceof TypeError?'Butuh koneksi internet':e.message}}
+function ed(i){F=window.L[i];edit=1;go('in')}
+async function dl(i){const e=window.L[i];if(!confirm('Hapus data shift '+e.shift+' tanggal '+e.tgl+'?\nTindakan ini tidak bisa dibatalkan.'))return;
+ busy(1);try{await api('del',{tgl:e.tgl,shift:e.shift});toast('Data dihapus');vdata()}catch(x){toast(x.message,0)}busy(0)}
+function vme(){$('#app').innerHTML=`<div class=c><h3>${me.prof?me.prof.ini+' – '+me.prof.nama:'Admin'}</h3><p class=sm>Peran: ${me.role}</p>${me.prof?`<img alt="TTD" src="${me.prof.ttd}" style="width:100%;background:#fff;border-radius:12px">`:''}<p class=sm>Antrean offline: ${JSON.parse(localStorage.q||'[]').length} data</p><button class=g onclick="flush()">Kirim antrean sekarang</button><button class=d onclick="localStorage.removeItem('tok');localStorage.removeItem('me');location.reload()">Keluar</button></div>`}
+window.onload=boot;if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
